@@ -12,7 +12,7 @@ and adherence to task instructions.
 - `scripts/plotting/`: scripts used to generate manuscript figures.
 - `scripts/steering/`: activation-steering experiment runner.
 - `data/benchmark/`: the screened 628-item ChemPACT benchmark definition.
-- `data/results/`: structured tables underlying the reported analyses.
+- `data/analysis_tables/`: structured tables underlying the reported analyses.
 
 ## Setup
 

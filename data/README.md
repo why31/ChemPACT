@@ -14,7 +14,7 @@ logs are not included.
 
 ## Results
 
-`results/` contains aggregate and prompt-level CSV tables for model scores,
+`analysis_tables/` contains aggregate and prompt-level CSV tables for model scores,
 fine-grained instruction-following measures, reference-preference and
 hidden-state diagnostics, training ablations, steering experiments, and
 bootstrap summaries. These are structured analysis outputs rather than raw
