@@ -1,0 +1,2 @@
+comparison,n_FC,n_nFC,mean_FC,mean_nFC,median_FC,median_nFC,mann_whitney_U,p_value,rank_biserial_correlation
+FC_vs_nFC,33,120,2.763907699873953,0.3887726804551979,0.80767822265625,-0.4469391852617264,2885.0,6.0135094296078134e-05,0.45707070707070696

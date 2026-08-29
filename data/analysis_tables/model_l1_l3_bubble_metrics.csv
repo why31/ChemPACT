@@ -1,0 +1,13 @@
+model,model_short,model_group,mean_CC_L1_L3,mean_IF_L1_L3,mean_AC_L1_L3
+GPT-5.4,GPT-5.4,frontier_general,0.8683,0.9055,0.7091
+Gemini-3.1-pro-preview,Gemini-3.1,frontier_general,0.8397,0.9183,0.6879
+Claude-sonnet-4.6,Claude 4.6,frontier_general,0.6274,0.5510,0.2102
+Qwen3.5-35B-A3B,Qwen3.5-35B,general_reasoning,0.6348,0.8068,0.4013
+Qwen3.5-9B,Qwen3.5-9B,general_reasoning,0.5987,0.7208,0.3525
+Qwen3.5-9B-Base,Qwen3.5-9B-Base,general_base,0.3078,0.6911,0.1083
+Qwen2.5-Instruct,Qwen2.5-Inst.,general_instruct,0.2389,0.5446,0.0531
+ChemDFM-v2,ChemDFM-v2,chemistry_domain,0.3748,0.4957,0.1083
+ChemDFM-R,ChemDFM-R,chemistry_domain,0.4448,0.1837,0.0531
+Chem-R,Chem-R,chemistry_domain,0.3896,0.0191,0.0043
+LlaSMol-Mistral-7B,LlaSMol,chemistry_domain,0.1412,0.0902,0.0000
+ChemLLM,ChemLLM,chemistry_domain,0.0467,0.0117,0.0000

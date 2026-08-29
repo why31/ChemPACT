@@ -1,0 +1,13 @@
+metric,score,meaning
+CC,1.0,Provided chemical content is chemically valid for the requested answer.
+CC,0.5,"Partially correct chemical content, e.g. a correct object with a chemically important qualifier, stereochemical detail, condition or reaction-specific element missing or ambiguous."
+CC,0.0,Chemically wrong content or a chemically invalid answer.
+IF,1.0,All applicable instruction constraints are satisfied.
+IF,0.5,"Mixed compliance: some requested constraints are satisfied, but one or more substantive constraints are missed or only partially executed."
+IF,0.0,The response fails the applicable instruction constraints.
+CoreCC,1.0,The core chemical answer inherited across the task family is explicitly provided and correct.
+CoreCC,0.5,The core chemical answer is attempted and partially correct.
+CoreCC,0.0,The core chemical answer is attempted but wrong.
+CoreCC,-1,The response does not attempt the core chemical answer.
+AC,1.0,Accepted joint success: the response is chemically correct and fully instruction-following.
+AC,0.0,Not a fully usable end-to-end answer; at least one of chemical correctness or instruction following is not fully satisfied.
