@@ -17,7 +17,7 @@ from openai import OpenAI
 # =========================
 
 MODEL_NAME = "claude-sonnet-4-6"
-INPUT_FILE = "schema\\schema_results_patched.json"
+INPUT_FILE = os.getenv("CHEMPACT_INPUT_FILE", "data/benchmark/chempact_benchmark.json")
 
 # 若留空，则自动生成：target_LLM_answer_<模型名>.json
 OUTPUT_FILE = ""

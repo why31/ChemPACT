@@ -7,7 +7,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, GenerationConfig
 
 # ================= 配置区域 =================
 MODEL_PATH = os.getenv("CHEMPACT_MODEL_PATH", "ChemDFM-R-14B")
-INPUT_FILE = os.getenv("CHEMPACT_INPUT_FILE", "data.json")
+INPUT_FILE = os.getenv("CHEMPACT_INPUT_FILE", "data/benchmark/chempact_benchmark.json")
 OUTPUT_FILE = os.getenv("CHEMPACT_OUTPUT_FILE", "target_model_answers.json")
 BATCH_SIZE = int(os.getenv("CHEMPACT_BATCH_SIZE", "8"))
 
