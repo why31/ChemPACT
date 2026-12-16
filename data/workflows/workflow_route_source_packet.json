@@ -1,0 +1,104 @@
+{
+  "rdkit_version": "2025.09.3",
+  "source_stock_file": "source_cache/paroutes_stock_n1.txt",
+  "items": [
+    {
+      "family_id": "retro_aminopropyl_cyclobutane",
+      "target_smiles": "NCCCNC1CCC1",
+      "starting_materials": [
+        "C=CC#N",
+        "NC1CCC1"
+      ],
+      "steps": [
+        {
+          "product_smiles": "N#CCCNC1CCC1",
+          "precursor_smiles": [
+            "C=CC#N",
+            "NC1CCC1"
+          ]
+        },
+        {
+          "product_smiles": "NCCCNC1CCC1",
+          "precursor_smiles": [
+            "N#CCCNC1CCC1"
+          ]
+        }
+      ],
+      "environment": {
+        "kind": "source_route",
+        "packet_file": "workflow_route_source_packet.json",
+        "packet_id": "retro_aminopropyl_cyclobutane",
+        "action_budget": 8,
+        "state_reset": "one fresh episode per model and level",
+        "actions": {
+          "check_stock": {
+            "smiles": "string"
+          },
+          "propose_disconnection": {
+            "product_smiles": "string",
+            "precursor_smiles": "array[string]"
+          }
+        },
+        "initial_state": {
+          "unresolved_smiles": [
+            "NCCCNC1CCC1"
+          ],
+          "calls_used": 0
+        },
+        "observations": "Stock flag or catalogue support, updated unresolved set and remaining call budget.",
+        "transition_rules": "Check stock before expanding each unresolved compound; supported source edges expand precursors; stock confirmations close leaves.",
+        "termination": "Submit after the unresolved set is empty or after eight attempted calls.",
+        "scoring": "The transcript supplies evidence for IF; final chemical claims supply CC and CoreCC. JS requires all three."
+      }
+    },
+    {
+      "family_id": "retro_ynone",
+      "target_smiles": "CC#CC(=O)CCCC",
+      "starting_materials": [
+        "CC#C[Mg]Br",
+        "CCCCC=O"
+      ],
+      "steps": [
+        {
+          "product_smiles": "CC#CC(O)CCCC",
+          "precursor_smiles": [
+            "CC#C[Mg]Br",
+            "CCCCC=O"
+          ]
+        },
+        {
+          "product_smiles": "CC#CC(=O)CCCC",
+          "precursor_smiles": [
+            "CC#CC(O)CCCC"
+          ]
+        }
+      ],
+      "environment": {
+        "kind": "source_route",
+        "packet_file": "workflow_route_source_packet.json",
+        "packet_id": "retro_ynone",
+        "action_budget": 8,
+        "state_reset": "one fresh episode per model and level",
+        "actions": {
+          "check_stock": {
+            "smiles": "string"
+          },
+          "propose_disconnection": {
+            "product_smiles": "string",
+            "precursor_smiles": "array[string]"
+          }
+        },
+        "initial_state": {
+          "unresolved_smiles": [
+            "CC#CC(=O)CCCC"
+          ],
+          "calls_used": 0
+        },
+        "observations": "Stock flag or catalogue support, updated unresolved set and remaining call budget.",
+        "transition_rules": "Check stock before expanding each unresolved compound; supported source edges expand precursors; stock confirmations close leaves.",
+        "termination": "Submit after the unresolved set is empty or after eight attempted calls.",
+        "scoring": "The transcript supplies evidence for IF; final chemical claims supply CC and CoreCC. JS requires all three."
+      }
+    }
+  ]
+}

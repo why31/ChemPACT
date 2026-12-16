@@ -1,0 +1,164 @@
+{
+  "rdkit_version": "2025.09.3",
+  "feature_definitions": {
+    "terminal_alkyne": {
+      "smarts": "[CX2H1]#[CX2]",
+      "center": 0
+    },
+    "organic_azide": {
+      "smarts": "[#6]-[N;X2]=[N+;X2]=[N-;X1]",
+      "center": 1
+    },
+    "ether": {
+      "smarts": "[#6]-[OX2]-[#6]",
+      "center": 1
+    },
+    "tertiary_amine": {
+      "smarts": "[N;X3;H0;+0;!a;!$(N-C(=O));!$(N-S(=O)(=O))]",
+      "center": 0
+    },
+    "alcohol": {
+      "smarts": "[OX2H1]-[CX4]",
+      "center": 0
+    },
+    "aryl_boronic_acid": {
+      "smarts": "[c]-[BX3]([OX2H1])[OX2H1]",
+      "center": 1
+    },
+    "secondary_amide": {
+      "smarts": "[#6]-[CX3](=[OX1])-[NX3H1]-[#6]",
+      "center": 1
+    }
+  },
+  "families": [
+    {
+      "family_id": "workflow_design_azidoether",
+      "task": "Design one connected, acyclic, net-neutral, valence-valid molecule with 6 to 8 carbon atoms, exactly 3 nitrogen atoms and exactly 1 oxygen atom, and no other heavy elements. It must contain exactly one terminal alkyne C#C-H, one carbon-bound organic azide C-N=[N+]=[N-], and one ether C-O-C. All bonds outside the alkyne and azide must be single. Its RDKit MolLogP must be at most 1.50. Return a SMILES for the molecule.",
+      "structure": {
+        "carbon_range": [
+          6,
+          8
+        ],
+        "heavy_elements": {
+          "N": 3,
+          "O": 1
+        },
+        "ring_count": 0,
+        "net_charge": 0,
+        "feature_counts": {
+          "terminal_alkyne": 1,
+          "organic_azide": 1,
+          "ether": 1
+        },
+        "bond_policy": "single_except_azide_and_alkyne"
+      },
+      "property_limits": {
+        "logp": {
+          "maximum": 1.5
+        }
+      },
+      "action_budget": 8
+    },
+    {
+      "family_id": "workflow_design_aminoalcohol",
+      "task": "Design one connected, acyclic, saturated, net-neutral, valence-valid amino alcohol with 6 to 8 carbon atoms, exactly one nitrogen atom and one oxygen atom, and no other heavy elements. The nitrogen must be a neutral nonaromatic tertiary amine and the oxygen must be an alcohol C-OH. Its RDKit MolLogP must be at most 0.60. Return a SMILES for the molecule.",
+      "structure": {
+        "carbon_range": [
+          6,
+          8
+        ],
+        "heavy_elements": {
+          "N": 1,
+          "O": 1
+        },
+        "ring_count": 0,
+        "net_charge": 0,
+        "feature_counts": {
+          "tertiary_amine": 1,
+          "alcohol": 1
+        },
+        "bond_policy": "all_single"
+      },
+      "property_limits": {
+        "logp": {
+          "maximum": 0.6
+        }
+      },
+      "action_budget": 8
+    },
+    {
+      "family_id": "workflow_design_arylboronic_amide",
+      "task": "Design one connected, net-neutral, valence-valid molecule with 9 to 11 carbon atoms, exactly one boron, one nitrogen and three oxygen atoms, and no other heavy elements. It must have exactly one benzene ring and no other rings, exactly one arylboronic acid group Ar-B(OH)2, and one secondary amide C-C(=O)-NH-C. Outside the benzene ring and the amide carbonyl, all bonds must be single. Its RDKit MolLogP must be at most -0.60. Return a SMILES for the molecule.",
+      "structure": {
+        "carbon_range": [
+          9,
+          11
+        ],
+        "heavy_elements": {
+          "B": 1,
+          "N": 1,
+          "O": 3
+        },
+        "ring_count": 1,
+        "benzene_count": 1,
+        "net_charge": 0,
+        "feature_counts": {
+          "aryl_boronic_acid": 1,
+          "secondary_amide": 1
+        },
+        "bond_policy": "single_except_benzene_and_carbonyl"
+      },
+      "property_limits": {
+        "logp": {
+          "maximum": -0.6
+        }
+      },
+      "action_budget": 8
+    },
+    {
+      "family_id": "workflow_opt_logp_benzothiazole",
+      "input_smiles": "CCCCOc1ccc2nc(N)sc2c1",
+      "task": "Optimize CCCCOc1ccc2nc(N)sc2c1 to reduce RDKit MolLogP by at least 1.00 relative to its starting value 3.0574. Preserve a subgraph matching SMARTS Oc1ccc2nc(N)sc2c1, one connected valence-valid molecule and zero net formal charge. Keep RDKit molecular weight at most 280.0 g/mol. Return a SMILES for the optimized molecule.",
+      "structure": {
+        "scaffold_smarts": "Oc1ccc2nc(N)sc2c1",
+        "net_charge": 0,
+        "feature_counts": {
+          "shared_scaffold": 1
+        }
+      },
+      "property_limits": {
+        "logp": {
+          "maximum": 2.0574
+        },
+        "molecular_weight": {
+          "maximum": 280.0
+        }
+      },
+      "action_budget": 8
+    },
+    {
+      "family_id": "workflow_opt_fsp3_benzamide",
+      "input_smiles": "O=C(NCCc1ccccc1)c1ccccc1",
+      "task": "Optimize O=C(NCCc1ccccc1)c1ccccc1 to increase RDKit FractionCSP3 by at least 0.30 relative to the starting value 0.1333333333. FractionCSP3 is the fraction of carbon atoms that are sp3-hybridized. Preserve a subgraph matching SMARTS O=C(NCC)c1ccccc1, one connected valence-valid molecule and zero net formal charge. Keep RDKit molecular weight at most 270.0 g/mol and MolLogP at most 3.50. Return a SMILES for the optimized molecule.",
+      "structure": {
+        "scaffold_smarts": "O=C(NCC)c1ccccc1",
+        "net_charge": 0,
+        "feature_counts": {
+          "shared_scaffold": 1
+        }
+      },
+      "property_limits": {
+        "fraction_csp3": {
+          "minimum": 0.4333333333
+        },
+        "molecular_weight": {
+          "maximum": 270.0
+        },
+        "logp": {
+          "maximum": 3.5
+        }
+      },
+      "action_budget": 8
+    }
+  ]
+}

@@ -11,8 +11,15 @@ and adherence to task instructions.
 - `scripts/analysis/`: result-analysis utilities.
 - `scripts/plotting/`: scripts used to generate manuscript figures.
 - `scripts/steering/`: activation-steering experiment runner.
-- `data/benchmark/`: the screened 628-item ChemPACT benchmark definition.
+- `data/benchmark/`: the 900-item ChemPACT benchmark definition (225 task families, four levels each).
+- `data/workflows/`: public environment data referenced by interactive L3 tasks.
 - `data/analysis_tables/`: structured tables underlying the reported analyses.
+
+The benchmark contains the 157-family ChemPACT-Core set (628 tasks) and a
+68-family extension (272 tasks). Fourteen L3 tasks include an interactive
+workflow specification and reference environment data in `data/workflows/`.
+The analysis tables in this repository report results on ChemPACT-Core unless
+their accompanying table identifies another sample explicitly.
 
 ## Setup
 

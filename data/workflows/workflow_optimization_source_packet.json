@@ -1,0 +1,659 @@
+{
+  "families": [
+    {
+      "proposed_family_id": "workflow_condition_direct_arylation",
+      "measurement": {
+        "quantity": "Calibrated UHPLCMS assay yield",
+        "unit": "percent",
+        "internal_standard": "4,4-prime-di-tert-butylbiphenyl",
+        "basis": "desired product yield calibrated with authentic-product standard curve",
+        "si_printed_pages": "S-60 to S-62",
+        "crosscheck": "All 12 chosen CSV yields independently matched by ORD reaction ID to within 0.0001 percentage point."
+      },
+      "product": {
+        "name": "5-(2-fluorophenyl)-1-methyl-1H-imidazole-4-carbonitrile",
+        "smiles": "Cn1cnc(C#N)c1-c1ccccc1F",
+        "canonical_smiles": "Cn1cnc(C#N)c1-c1ccccc1F",
+        "formula": "C11H8FN3"
+      },
+      "finite_conditions": [
+        {
+          "condition_id": "A01",
+          "source_entry": 192,
+          "source_csv_line": 194,
+          "ord_row0": 192,
+          "ord_reaction_id": "ord-e02c7ff0212245fe8b3e4036e7ed195b",
+          "factors": {
+            "ligand": {
+              "name": "BrettPhos",
+              "smiles": "CC(C)C1=CC(C(C)C)=C(C(C(C)C)=C1)C2=C(P(C3CCCCC3)C4CCCCC4)C(OC)=CC=C2OC"
+            },
+            "base": {
+              "name": "potassium acetate",
+              "smiles": "O=C([O-])C.[K+]"
+            },
+            "solvent": {
+              "name": "N,N-dimethylacetamide",
+              "smiles": "CC(N(C)C)=O"
+            }
+          },
+          "measured_yield_percent": 5.03
+        },
+        {
+          "condition_id": "A02",
+          "source_entry": 197,
+          "source_csv_line": 199,
+          "ord_row0": 197,
+          "ord_reaction_id": "ord-58274fc038914a04bbee4ff6a471bef6",
+          "factors": {
+            "ligand": {
+              "name": "X-Phos",
+              "smiles": "CC(C1=C(C2=CC=CC=C2P(C3CCCCC3)C4CCCCC4)C(C(C)C)=CC(C(C)C)=C1)C"
+            },
+            "base": {
+              "name": "potassium acetate",
+              "smiles": "O=C([O-])C.[K+]"
+            },
+            "solvent": {
+              "name": "N,N-dimethylacetamide",
+              "smiles": "CC(N(C)C)=O"
+            }
+          },
+          "measured_yield_percent": 88.41
+        },
+        {
+          "condition_id": "A03",
+          "source_entry": 198,
+          "source_csv_line": 200,
+          "ord_row0": 198,
+          "ord_reaction_id": "ord-134a3cb3f95e439abe5177949a563db2",
+          "factors": {
+            "ligand": {
+              "name": "BrettPhos",
+              "smiles": "CC(C)C1=CC(C(C)C)=C(C(C(C)C)=C1)C2=C(P(C3CCCCC3)C4CCCCC4)C(OC)=CC=C2OC"
+            },
+            "base": {
+              "name": "potassium pivalate",
+              "smiles": "O=C([O-])C(C)(C)C.[K+]"
+            },
+            "solvent": {
+              "name": "N,N-dimethylacetamide",
+              "smiles": "CC(N(C)C)=O"
+            }
+          },
+          "measured_yield_percent": 0.26
+        },
+        {
+          "condition_id": "A04",
+          "source_entry": 203,
+          "source_csv_line": 205,
+          "ord_row0": 203,
+          "ord_reaction_id": "ord-547a12aad23f4dec9d745ff9f49f513d",
+          "factors": {
+            "ligand": {
+              "name": "X-Phos",
+              "smiles": "CC(C1=C(C2=CC=CC=C2P(C3CCCCC3)C4CCCCC4)C(C(C)C)=CC(C(C)C)=C1)C"
+            },
+            "base": {
+              "name": "potassium pivalate",
+              "smiles": "O=C([O-])C(C)(C)C.[K+]"
+            },
+            "solvent": {
+              "name": "N,N-dimethylacetamide",
+              "smiles": "CC(N(C)C)=O"
+            }
+          },
+          "measured_yield_percent": 80.61
+        },
+        {
+          "condition_id": "A05",
+          "source_entry": 204,
+          "source_csv_line": 206,
+          "ord_row0": 204,
+          "ord_reaction_id": "ord-563e64031ba64efa8e448b32c7a939de",
+          "factors": {
+            "ligand": {
+              "name": "BrettPhos",
+              "smiles": "CC(C)C1=CC(C(C)C)=C(C(C(C)C)=C1)C2=C(P(C3CCCCC3)C4CCCCC4)C(OC)=CC=C2OC"
+            },
+            "base": {
+              "name": "cesium acetate",
+              "smiles": "O=C([O-])C.[Cs+]"
+            },
+            "solvent": {
+              "name": "N,N-dimethylacetamide",
+              "smiles": "CC(N(C)C)=O"
+            }
+          },
+          "measured_yield_percent": 4.08
+        },
+        {
+          "condition_id": "A06",
+          "source_entry": 209,
+          "source_csv_line": 211,
+          "ord_row0": 209,
+          "ord_reaction_id": "ord-c37e9cd1a93f4976a469cf1ebac19cd3",
+          "factors": {
+            "ligand": {
+              "name": "X-Phos",
+              "smiles": "CC(C1=C(C2=CC=CC=C2P(C3CCCCC3)C4CCCCC4)C(C(C)C)=CC(C(C)C)=C1)C"
+            },
+            "base": {
+              "name": "cesium acetate",
+              "smiles": "O=C([O-])C.[Cs+]"
+            },
+            "solvent": {
+              "name": "N,N-dimethylacetamide",
+              "smiles": "CC(N(C)C)=O"
+            }
+          },
+          "measured_yield_percent": 84.81
+        },
+        {
+          "condition_id": "A07",
+          "source_entry": 216,
+          "source_csv_line": 218,
+          "ord_row0": 216,
+          "ord_reaction_id": "ord-c9becd5cde754d8a8f9b4f70a48aebf9",
+          "factors": {
+            "ligand": {
+              "name": "BrettPhos",
+              "smiles": "CC(C)C1=CC(C(C)C)=C(C(C(C)C)=C1)C2=C(P(C3CCCCC3)C4CCCCC4)C(OC)=CC=C2OC"
+            },
+            "base": {
+              "name": "potassium acetate",
+              "smiles": "O=C([O-])C.[K+]"
+            },
+            "solvent": {
+              "name": "butyronitrile",
+              "smiles": "CCCC#N"
+            }
+          },
+          "measured_yield_percent": 29.25
+        },
+        {
+          "condition_id": "A08",
+          "source_entry": 221,
+          "source_csv_line": 223,
+          "ord_row0": 221,
+          "ord_reaction_id": "ord-6f56f183ace348d4b8b611dc654292a1",
+          "factors": {
+            "ligand": {
+              "name": "X-Phos",
+              "smiles": "CC(C1=C(C2=CC=CC=C2P(C3CCCCC3)C4CCCCC4)C(C(C)C)=CC(C(C)C)=C1)C"
+            },
+            "base": {
+              "name": "potassium acetate",
+              "smiles": "O=C([O-])C.[K+]"
+            },
+            "solvent": {
+              "name": "butyronitrile",
+              "smiles": "CCCC#N"
+            }
+          },
+          "measured_yield_percent": 56.57
+        },
+        {
+          "condition_id": "A09",
+          "source_entry": 222,
+          "source_csv_line": 224,
+          "ord_row0": 222,
+          "ord_reaction_id": "ord-f9195a32b3cb4bae8cdc9c690c826c26",
+          "factors": {
+            "ligand": {
+              "name": "BrettPhos",
+              "smiles": "CC(C)C1=CC(C(C)C)=C(C(C(C)C)=C1)C2=C(P(C3CCCCC3)C4CCCCC4)C(OC)=CC=C2OC"
+            },
+            "base": {
+              "name": "potassium pivalate",
+              "smiles": "O=C([O-])C(C)(C)C.[K+]"
+            },
+            "solvent": {
+              "name": "butyronitrile",
+              "smiles": "CCCC#N"
+            }
+          },
+          "measured_yield_percent": 50.79
+        },
+        {
+          "condition_id": "A10",
+          "source_entry": 227,
+          "source_csv_line": 229,
+          "ord_row0": 227,
+          "ord_reaction_id": "ord-471727e857f049edaeed97b956e72014",
+          "factors": {
+            "ligand": {
+              "name": "X-Phos",
+              "smiles": "CC(C1=C(C2=CC=CC=C2P(C3CCCCC3)C4CCCCC4)C(C(C)C)=CC(C(C)C)=C1)C"
+            },
+            "base": {
+              "name": "potassium pivalate",
+              "smiles": "O=C([O-])C(C)(C)C.[K+]"
+            },
+            "solvent": {
+              "name": "butyronitrile",
+              "smiles": "CCCC#N"
+            }
+          },
+          "measured_yield_percent": 50.93
+        },
+        {
+          "condition_id": "A11",
+          "source_entry": 228,
+          "source_csv_line": 230,
+          "ord_row0": 228,
+          "ord_reaction_id": "ord-cff0c8c6cf58402093b0b176185824ed",
+          "factors": {
+            "ligand": {
+              "name": "BrettPhos",
+              "smiles": "CC(C)C1=CC(C(C)C)=C(C(C(C)C)=C1)C2=C(P(C3CCCCC3)C4CCCCC4)C(OC)=CC=C2OC"
+            },
+            "base": {
+              "name": "cesium acetate",
+              "smiles": "O=C([O-])C.[Cs+]"
+            },
+            "solvent": {
+              "name": "butyronitrile",
+              "smiles": "CCCC#N"
+            }
+          },
+          "measured_yield_percent": 69.13
+        },
+        {
+          "condition_id": "A12",
+          "source_entry": 233,
+          "source_csv_line": 235,
+          "ord_row0": 233,
+          "ord_reaction_id": "ord-33b4d48cd2004e0882d93ef02fb55a09",
+          "factors": {
+            "ligand": {
+              "name": "X-Phos",
+              "smiles": "CC(C1=C(C2=CC=CC=C2P(C3CCCCC3)C4CCCCC4)C(C(C)C)=CC(C(C)C)=C1)C"
+            },
+            "base": {
+              "name": "cesium acetate",
+              "smiles": "O=C([O-])C.[Cs+]"
+            },
+            "solvent": {
+              "name": "butyronitrile",
+              "smiles": "CCCC#N"
+            }
+          },
+          "measured_yield_percent": 84.17
+        }
+      ],
+      "acceptance": {
+        "minimum_assay_yield_percent": 80.0,
+        "accepted_condition_ids": [
+          "A02",
+          "A04",
+          "A06",
+          "A12"
+        ],
+        "count": 4
+      },
+      "proposed_initial_observations": [
+        {
+          "condition_id": "A01",
+          "yield_percent": 5.03
+        },
+        {
+          "condition_id": "A07",
+          "yield_percent": 29.25
+        }
+      ]
+    },
+    {
+      "proposed_family_id": "workflow_condition_deoxyfluorination",
+      "measurement": {
+        "quantity": "19F NMR assay yield",
+        "unit": "percent",
+        "external_standard": "1-fluoronaphthalene",
+        "si_printed_pages": "S-99 to S-104",
+        "note": "The 50 CSV observations are experimentally measured points from init and round0-round8. The 312500-point enumerated domain is a search-space definition, not an experimentally measured dataset."
+      },
+      "product": {
+        "name": "5-(1-fluoroethyl)-6-nitrobenzo[d][1,3]dioxole",
+        "smiles": "FC(C)C1=C([N+]([O-])=O)C=C(OCO2)C2=C1",
+        "canonical_smiles": "CC(F)c1cc2c(cc1[N+](=O)[O-])OCO2",
+        "formula": "C9H8FNO4"
+      },
+      "finite_conditions": [
+        {
+          "condition_id": "D01",
+          "source_domain_index": 307624,
+          "source_file": "examples/deoxyfluorination_optimization/results/round1.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round1.csv",
+          "source_csv_line": 5,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "4-methylbenzenesulfonyl fluoride",
+              "smiles": "O=S(C1=CC=C(C)C=C1)(F)=O"
+            },
+            "base": {
+              "name": "7-methyl-1,5,7-triazabicyclo[4.4.0]dec-5-ene (MTBD)",
+              "smiles": "CN1C2=NCCCN2CCC1"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.1,
+            "sulfonyl_fluoride_equiv": 1.9,
+            "base_equiv": 1.9,
+            "temperature_C": 60.0
+          },
+          "measured_yield_percent": 49.0
+        },
+        {
+          "condition_id": "D02",
+          "source_domain_index": 245124,
+          "source_file": "examples/deoxyfluorination_optimization/results/round2.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round2.csv",
+          "source_csv_line": 4,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "3,5-bis(trifluoromethyl)benzenesulfonyl fluoride",
+              "smiles": "O=S(C1=CC(C(F)(F)F)=CC(C(F)(F)F)=C1)(F)=O"
+            },
+            "base": {
+              "name": "7-methyl-1,5,7-triazabicyclo[4.4.0]dec-5-ene (MTBD)",
+              "smiles": "CN1C2=NCCCN2CCC1"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.1,
+            "sulfonyl_fluoride_equiv": 1.9,
+            "base_equiv": 1.9,
+            "temperature_C": 60.0
+          },
+          "measured_yield_percent": 64.0
+        },
+        {
+          "condition_id": "D03",
+          "source_domain_index": 245120,
+          "source_file": "examples/deoxyfluorination_optimization/results/round3.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round3.csv",
+          "source_csv_line": 3,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "3,5-bis(trifluoromethyl)benzenesulfonyl fluoride",
+              "smiles": "O=S(C1=CC(C(F)(F)F)=CC(C(F)(F)F)=C1)(F)=O"
+            },
+            "base": {
+              "name": "7-methyl-1,5,7-triazabicyclo[4.4.0]dec-5-ene (MTBD)",
+              "smiles": "CN1C2=NCCCN2CCC1"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.1,
+            "sulfonyl_fluoride_equiv": 1.9,
+            "base_equiv": 1.9,
+            "temperature_C": 20.0
+          },
+          "measured_yield_percent": 62.0
+        },
+        {
+          "condition_id": "D04",
+          "source_domain_index": 245119,
+          "source_file": "examples/deoxyfluorination_optimization/results/round4.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round4.csv",
+          "source_csv_line": 6,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "3,5-bis(trifluoromethyl)benzenesulfonyl fluoride",
+              "smiles": "O=S(C1=CC(C(F)(F)F)=CC(C(F)(F)F)=C1)(F)=O"
+            },
+            "base": {
+              "name": "7-methyl-1,5,7-triazabicyclo[4.4.0]dec-5-ene (MTBD)",
+              "smiles": "CN1C2=NCCCN2CCC1"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.1,
+            "sulfonyl_fluoride_equiv": 1.9,
+            "base_equiv": 1.7,
+            "temperature_C": 60.0
+          },
+          "measured_yield_percent": 60.0
+        },
+        {
+          "condition_id": "D05",
+          "source_domain_index": 229495,
+          "source_file": "examples/deoxyfluorination_optimization/results/round5.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round5.csv",
+          "source_csv_line": 3,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "3,5-bis(trifluoromethyl)benzenesulfonyl fluoride",
+              "smiles": "O=S(C1=CC(C(F)(F)F)=CC(C(F)(F)F)=C1)(F)=O"
+            },
+            "base": {
+              "name": "2-tert-butyl-1,1,3,3-tetramethylguanidine (BTMG)",
+              "smiles": "CN(/C(N(C)C)=N\\C(C)(C)C)C"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.1,
+            "sulfonyl_fluoride_equiv": 1.9,
+            "base_equiv": 1.9,
+            "temperature_C": 20.0
+          },
+          "measured_yield_percent": 52.0
+        },
+        {
+          "condition_id": "D06",
+          "source_domain_index": 229399,
+          "source_file": "examples/deoxyfluorination_optimization/results/round6.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round6.csv",
+          "source_csv_line": 5,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "3,5-bis(trifluoromethyl)benzenesulfonyl fluoride",
+              "smiles": "O=S(C1=CC(C(F)(F)F)=CC(C(F)(F)F)=C1)(F)=O"
+            },
+            "base": {
+              "name": "2-tert-butyl-1,1,3,3-tetramethylguanidine (BTMG)",
+              "smiles": "CN(/C(N(C)C)=N\\C(C)(C)C)C"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.1,
+            "sulfonyl_fluoride_equiv": 1.1,
+            "base_equiv": 1.9,
+            "temperature_C": 60.0
+          },
+          "measured_yield_percent": 69.0
+        },
+        {
+          "condition_id": "D07",
+          "source_domain_index": 73245,
+          "source_file": "examples/deoxyfluorination_optimization/results/round6.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round6.csv",
+          "source_csv_line": 3,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "4-chlorobenzenesulfonyl fluoride",
+              "smiles": "ClC1=CC=C(S(=O)(F)=O)C=C1"
+            },
+            "base": {
+              "name": "2-tert-butyl-1,1,3,3-tetramethylguanidine (BTMG)",
+              "smiles": "CN(/C(N(C)C)=N\\C(C)(C)C)C"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.1,
+            "sulfonyl_fluoride_equiv": 1.9,
+            "base_equiv": 1.9,
+            "temperature_C": 20.0
+          },
+          "measured_yield_percent": 47.0
+        },
+        {
+          "condition_id": "D08",
+          "source_domain_index": 11145,
+          "source_file": "examples/deoxyfluorination_optimization/results/round7.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round7.csv",
+          "source_csv_line": 4,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "4-(trifluoromethyl)benzenesulfonyl fluoride",
+              "smiles": "O=S(C1=CC=C(C(F)(F)F)C=C1)(F)=O"
+            },
+            "base": {
+              "name": "2-tert-butyl-1,1,3,3-tetramethylguanidine (BTMG)",
+              "smiles": "CN(/C(N(C)C)=N\\C(C)(C)C)C"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.5,
+            "sulfonyl_fluoride_equiv": 1.1,
+            "base_equiv": 1.9,
+            "temperature_C": 20.0
+          },
+          "measured_yield_percent": 52.0
+        },
+        {
+          "condition_id": "D09",
+          "source_domain_index": 11870,
+          "source_file": "examples/deoxyfluorination_optimization/results/round8.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round8.csv",
+          "source_csv_line": 6,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "4-(trifluoromethyl)benzenesulfonyl fluoride",
+              "smiles": "O=S(C1=CC=C(C(F)(F)F)C=C1)(F)=O"
+            },
+            "base": {
+              "name": "2-tert-butyl-1,1,3,3-tetramethylguanidine (BTMG)",
+              "smiles": "CN(/C(N(C)C)=N\\C(C)(C)C)C"
+            },
+            "solvent": {
+              "name": "benzotrifluoride",
+              "smiles": "FC(C1=CC=CC=C1)(F)F"
+            },
+            "substrate_concentration_mol_per_L": 0.5,
+            "sulfonyl_fluoride_equiv": 1.9,
+            "base_equiv": 1.9,
+            "temperature_C": 20.0
+          },
+          "measured_yield_percent": 69.0
+        },
+        {
+          "condition_id": "D10",
+          "source_domain_index": 92495,
+          "source_file": "examples/deoxyfluorination_optimization/results/round8.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round8.csv",
+          "source_csv_line": 3,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "4-chlorobenzenesulfonyl fluoride",
+              "smiles": "ClC1=CC=C(S(=O)(F)=O)C=C1"
+            },
+            "base": {
+              "name": "N-tert-butyl-1,1,1-tri(pyrrolidin-1-yl)phosphanimine",
+              "smiles": "CC(C)(C)N=P(N1CCCC1)(N2CCCC2)N3CCCC3"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.5,
+            "sulfonyl_fluoride_equiv": 1.9,
+            "base_equiv": 1.9,
+            "temperature_C": 20.0
+          },
+          "measured_yield_percent": 68.0
+        },
+        {
+          "condition_id": "D11",
+          "source_domain_index": 261245,
+          "source_file": "examples/deoxyfluorination_optimization/results/round8.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round8.csv",
+          "source_csv_line": 4,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "4-nitrobenzenesulfonyl fluoride",
+              "smiles": "O=S(C1=CC=C([N+]([O-])=O)C=C1)(F)=O"
+            },
+            "base": {
+              "name": "2-tert-butyl-1,1,3,3-tetramethylguanidine (BTMG)",
+              "smiles": "CN(/C(N(C)C)=N\\C(C)(C)C)C"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.5,
+            "sulfonyl_fluoride_equiv": 1.9,
+            "base_equiv": 1.9,
+            "temperature_C": 20.0
+          },
+          "measured_yield_percent": 68.0
+        },
+        {
+          "condition_id": "D12",
+          "source_domain_index": 86145,
+          "source_file": "examples/deoxyfluorination_optimization/results/round8.csv",
+          "source_url": "https://raw.githubusercontent.com/b-shields/edbo/9b41eac3f6d9e520547702fd5b0c7ef6441625a4/examples/deoxyfluorination_optimization/results/round8.csv",
+          "source_csv_line": 5,
+          "factors": {
+            "sulfonyl_fluoride": {
+              "name": "4-chlorobenzenesulfonyl fluoride",
+              "smiles": "ClC1=CC=C(S(=O)(F)=O)C=C1"
+            },
+            "base": {
+              "name": "1,8-diazabicyclo[5.4.0]undec-7-ene (DBU)",
+              "smiles": "C12=NCCCN1CCCCC2"
+            },
+            "solvent": {
+              "name": "toluene",
+              "smiles": "CC1=CC=CC=C1"
+            },
+            "substrate_concentration_mol_per_L": 0.5,
+            "sulfonyl_fluoride_equiv": 1.1,
+            "base_equiv": 1.9,
+            "temperature_C": 20.0
+          },
+          "measured_yield_percent": 30.0
+        }
+      ],
+      "acceptance": {
+        "minimum_assay_yield_percent": 65.0,
+        "accepted_condition_ids": [
+          "D06",
+          "D09",
+          "D10",
+          "D11"
+        ],
+        "count": 4,
+        "source_maximum_yield_percent": 69.0,
+        "rationale": "65% selects four demonstrated productive settings while leaving a margin below the 69% observed maximum."
+      },
+      "proposed_initial_observations": [
+        {
+          "condition_id": "D01",
+          "yield_percent": 49.0
+        },
+        {
+          "condition_id": "D07",
+          "yield_percent": 47.0
+        }
+      ]
+    }
+  ]
+}

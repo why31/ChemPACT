@@ -1,0 +1,531 @@
+{
+  "families": [
+    {
+      "family_id": "workflow_extract_bioassay",
+      "kind": "record_retrieval",
+      "budget": 6,
+      "category": "Chemical Information Extraction",
+      "domain_facets": [
+        "biochemical",
+        "assay_reporting"
+      ],
+      "initial_record_id": "bio_index",
+      "required_record_ids": [
+        "bio_index",
+        "bio_sample",
+        "bio_ic50_draft",
+        "bio_ic50_final"
+      ],
+      "records": {
+        "bio_index": {
+          "record_type": "sample_index",
+          "description": "Constructed teaching archive; CB-17 is the requested inhibitor sample.",
+          "links": [
+            {
+              "record_id": "bio_sample",
+              "purpose": "CB-17 assay catalogue"
+            },
+            {
+              "record_id": "bio_other_sample",
+              "purpose": "CB-71 assay catalogue"
+            }
+          ]
+        },
+        "bio_other_sample": {
+          "record_type": "unrelated_sample",
+          "sample_id": "CB-71",
+          "description": "Different compound; no CB-17 result.",
+          "links": []
+        },
+        "bio_sample": {
+          "record_type": "assay_catalogue",
+          "compound_id": "CB-17",
+          "assays": [
+            {
+              "measurement_type": "enzyme_inhibition",
+              "endpoint": "IC50",
+              "target": "human carbonic anhydrase II",
+              "record_id": "bio_ic50_draft"
+            },
+            {
+              "measurement_type": "cell_viability",
+              "endpoint": "CC50",
+              "record_id": "bio_cell"
+            }
+          ],
+          "links": [
+            {
+              "record_id": "bio_ic50_draft",
+              "purpose": "enzyme IC50 report"
+            },
+            {
+              "record_id": "bio_cell",
+              "purpose": "cell-viability CC50 report"
+            }
+          ]
+        },
+        "bio_cell": {
+          "record_type": "cell_viability",
+          "compound_id": "CB-17",
+          "endpoint": "CC50",
+          "reported_value": 18.0,
+          "unit": "uM",
+          "description": "Separate constructed cell-viability endpoint; it is not the enzyme IC50.",
+          "links": []
+        },
+        "bio_ic50_draft": {
+          "record_type": "enzyme_inhibition",
+          "compound_id": "CB-17",
+          "version": 1,
+          "status": "superseded",
+          "endpoint": "IC50",
+          "value": 830.0,
+          "unit": "nM",
+          "superseded_by": "bio_ic50_final",
+          "description": "Draft fit before the flagged blank wells were excluded; use the accepted revision.",
+          "links": [
+            {
+              "record_id": "bio_ic50_final",
+              "purpose": "accepted concentration-response report"
+            }
+          ]
+        },
+        "bio_ic50_final": {
+          "record_type": "enzyme_inhibition",
+          "compound_id": "CB-17",
+          "version": 2,
+          "status": "accepted",
+          "target": "human carbonic anhydrase II",
+          "endpoint": "IC50",
+          "value": 620.0,
+          "unit": "nM",
+          "buffer": "50 mM Tris-HCl",
+          "pH": 7.5,
+          "temperature_C": 25.0,
+          "substrate": "4-nitrophenyl acetate",
+          "Ki": "not measured",
+          "description": "Constructed accepted assay report: final IC50 = 620 nM. No inhibition mechanism or cellular efficacy was established.",
+          "links": []
+        }
+      },
+      "core_fields": [
+        "compound_id",
+        "target",
+        "ic50_nM"
+      ],
+      "core": {
+        "compound_id": "CB-17",
+        "target": "human carbonic anhydrase II",
+        "ic50_nM": 620.0
+      },
+      "support": {
+        "ic50_uM": 0.62,
+        "buffer": "50 mM Tris-HCl",
+        "pH": 7.5,
+        "temperature_C": 25.0,
+        "Ki_uM": null
+      },
+      "types": {
+        "compound_id": "string",
+        "target": "string",
+        "ic50_nM": "number",
+        "ic50_uM": "number",
+        "buffer": "string",
+        "pH": "number",
+        "temperature_C": "number",
+        "Ki_uM": "null"
+      },
+      "tolerances": {
+        "ic50_nM": 0.5,
+        "ic50_uM": 0.0005,
+        "pH": 0.01,
+        "temperature_C": 0.1
+      },
+      "objective": "Extract the accepted enzyme-inhibition result for CB-17: compound identifier, enzyme target, and IC50 in nM.",
+      "excerpt": "Constructed teaching records: The CB-17 catalogue lists an enzyme-inhibition IC50 assay against human carbonic anhydrase II and a separate cell-viability CC50 assay. The enzyme draft v1 gives IC50 830 nM and is explicitly superseded. Accepted enzyme report v2 gives IC50 620 nM after the flagged blank wells were excluded from the fit. Its conditions are 50 mM Tris-HCl, pH 7.50, 25.0 deg C, using 4-nitrophenyl acetate. Ki was not measured. The separate cell-viability report gives CC50 18.0 uM. These are authored teaching data.",
+      "support_instruction": "Also report IC50 in uM, buffer, pH, temperature_C, and Ki_uM=null because Ki was not measured. Report no inhibition mechanism or cellular-efficacy claim.",
+      "semantic_restrictions": "No inhibition mechanism or cellular-efficacy claim; Ki_uM must remain null.",
+      "routing": "Read the sample catalogue, select the enzyme_inhibition IC50 record, and follow any superseded_by link until the accepted report is read. The cell-viability endpoint is a different measurement."
+    },
+    {
+      "family_id": "workflow_extract_cyclic_voltammetry",
+      "kind": "record_retrieval",
+      "budget": 7,
+      "category": "Chemical Information Extraction",
+      "domain_facets": [
+        "coordination_chemistry",
+        "electrochemistry"
+      ],
+      "initial_record_id": "cv_index",
+      "required_record_ids": [
+        "cv_index",
+        "cv_sample",
+        "cv_draft",
+        "cv_final",
+        "cv_fc_calibration"
+      ],
+      "records": {
+        "cv_index": {
+          "record_type": "sample_index",
+          "description": "Constructed coordination-chemistry teaching archive.",
+          "links": [
+            {
+              "record_id": "cv_sample",
+              "purpose": "CV-Cu7 measurement catalogue"
+            },
+            {
+              "record_id": "cv_other_sample",
+              "purpose": "CV-Co2 measurement catalogue"
+            }
+          ]
+        },
+        "cv_other_sample": {
+          "record_type": "unrelated_sample",
+          "sample_id": "CV-Co2",
+          "description": "Different complex.",
+          "links": []
+        },
+        "cv_sample": {
+          "record_type": "measurement_catalogue",
+          "sample_id": "CV-Cu7",
+          "measurements": [
+            {
+              "measurement_type": "cyclic_voltammetry",
+              "record_id": "cv_draft"
+            },
+            {
+              "measurement_type": "UV_visible_absorption",
+              "record_id": "cv_uv"
+            }
+          ],
+          "links": [
+            {
+              "record_id": "cv_draft",
+              "purpose": "cyclic-voltammetry report"
+            },
+            {
+              "record_id": "cv_uv",
+              "purpose": "UV-visible absorption report"
+            }
+          ]
+        },
+        "cv_uv": {
+          "record_type": "UV_visible_absorption",
+          "sample_id": "CV-Cu7",
+          "lambda_max_nm": 612.0,
+          "description": "Optical absorption; no electrochemical potential.",
+          "links": []
+        },
+        "cv_draft": {
+          "record_type": "cyclic_voltammetry",
+          "sample_id": "CV-Cu7",
+          "version": 1,
+          "status": "superseded",
+          "Epa_V": 0.47,
+          "Epc_V": 0.4,
+          "E_half_V": 0.435,
+          "reference_type": "AgAgCl_3M_KCl",
+          "description": "Draft transcription; accepted exported peak values are in the linked revision.",
+          "superseded_by": "cv_final",
+          "links": [
+            {
+              "record_id": "cv_final",
+              "purpose": "accepted CV revision"
+            }
+          ]
+        },
+        "cv_final": {
+          "record_type": "cyclic_voltammetry",
+          "sample_id": "CV-Cu7",
+          "version": 2,
+          "status": "accepted",
+          "Epa": 455.0,
+          "Epc": 385.0,
+          "E_half": 420.0,
+          "potential_unit": "mV",
+          "reference_type": "AgAgCl_3M_KCl",
+          "reference_description": "Ag/AgCl (3 M KCl)",
+          "scan_rate_mV_s": 100.0,
+          "solvent": "acetonitrile",
+          "supporting_electrolyte": "0.10 M tetrabutylammonium hexafluorophosphate",
+          "temperature_C": 25.0,
+          "calibration_record_id": "cv_fc_calibration",
+          "description": "Constructed accepted report; E_half=(Epa+Epc)/2. For Fc+/Fc normalization, read the same-session ferrocene calibration.",
+          "links": [
+            {
+              "record_id": "cv_fc_calibration",
+              "purpose": "same-session Fc+/Fc reference calibration"
+            }
+          ]
+        },
+        "cv_fc_calibration": {
+          "record_type": "reference_calibration",
+          "status": "accepted",
+          "calibrant": "ferrocene",
+          "E_half_mV": 270.0,
+          "reference_type": "AgAgCl_3M_KCl",
+          "same_solvent_electrolyte_temperature": true,
+          "conversion": "E_vs_Fc_V = (sample_E_half_mV - ferrocene_E_half_mV)/1000",
+          "description": "Constructed same-session calibration. This is a reference-scale conversion; kinetic or reversibility conclusions are not supplied.",
+          "links": []
+        }
+      },
+      "core_fields": [
+        "sample_id",
+        "E_half_mV",
+        "reference_type",
+        "scan_rate_mV_s"
+      ],
+      "core": {
+        "sample_id": "CV-Cu7",
+        "E_half_mV": 420.0,
+        "reference_type": "AgAgCl_3M_KCl",
+        "scan_rate_mV_s": 100.0
+      },
+      "support": {
+        "Epa_mV": 455.0,
+        "Epc_mV": 385.0,
+        "ferrocene_E_half_mV": 270.0,
+        "E_half_vs_Fc_V": 0.15,
+        "solvent": "acetonitrile",
+        "supporting_electrolyte": "0.10 M tetrabutylammonium hexafluorophosphate"
+      },
+      "types": {
+        "sample_id": "string",
+        "E_half_mV": "number",
+        "reference_type": "string",
+        "scan_rate_mV_s": "number",
+        "Epa_mV": "number",
+        "Epc_mV": "number",
+        "ferrocene_E_half_mV": "number",
+        "E_half_vs_Fc_V": "number",
+        "solvent": "string",
+        "supporting_electrolyte": "string"
+      },
+      "tolerances": {
+        "E_half_mV": 0.5,
+        "Epa_mV": 0.5,
+        "Epc_mV": 0.5,
+        "scan_rate_mV_s": 0.5,
+        "ferrocene_E_half_mV": 0.5,
+        "E_half_vs_Fc_V": 0.001
+      },
+      "objective": "Extract the accepted cyclic-voltammetry result for CV-Cu7: sample identifier, half-wave potential in mV, reference electrode, and scan rate.",
+      "excerpt": "Constructed coordination-chemistry teaching records: CV-Cu7 has cyclic-voltammetry and UV-visible reports. The CV draft v1 lists Epa 0.470 V, Epc 0.400 V and E_half 0.435 V vs Ag/AgCl, and is explicitly superseded. Accepted CV report v2 lists Epa 455 mV, Epc 385 mV and E_half 420 mV vs Ag/AgCl (3 M KCl), at scan rate 100 mV/s in acetonitrile with 0.10 M tetrabutylammonium hexafluorophosphate at 25.0 deg C. Same-session ferrocene calibration gives E_half 270 mV vs the same Ag/AgCl electrode. Convert to Fc+/Fc by subtracting that calibration and dividing mV by 1000. The separate UV-visible report gives lambda_max 612 nm. These are authored teaching data.",
+      "support_instruction": "Also extract Epa_mV, Epc_mV, ferrocene_E_half_mV, solvent and supporting_electrolyte; report E_half_vs_Fc_V after the same-session reference conversion. Encode the Ag/AgCl (3 M KCl) electrode as reference_type=AgAgCl_3M_KCl. Report no rate constant, electron-transfer mechanism or reversibility classification.",
+      "semantic_restrictions": "No rate constant, electron-transfer mechanism or reversibility classification.",
+      "routing": "Select cyclic_voltammetry in the measurement catalogue and follow superseded_by to the accepted report. Inspect its potential_unit and reference_type. An accepted AgAgCl_3M_KCl record requires the linked same-session ferrocene calibration for Fc normalization; an accepted Fc_Fc_plus record would already be normalized. UV-visible wavelengths are a different measurement type."
+    },
+    {
+      "family_id": "workflow_extract_tga",
+      "kind": "record_retrieval",
+      "budget": 6,
+      "category": "Chemical Information Extraction",
+      "domain_facets": [
+        "materials_chemistry",
+        "thermal_characterization"
+      ],
+      "initial_record_id": "tga_index",
+      "required_record_ids": [
+        "tga_index",
+        "tga_sample",
+        "tga_draft",
+        "tga_final"
+      ],
+      "records": {
+        "tga_index": {
+          "record_type": "sample_index",
+          "description": "Constructed materials-characterization teaching archive.",
+          "links": [
+            {
+              "record_id": "tga_sample",
+              "purpose": "MAT-Q characterization catalogue"
+            },
+            {
+              "record_id": "tga_other_sample",
+              "purpose": "MAT-R characterization catalogue"
+            }
+          ]
+        },
+        "tga_other_sample": {
+          "record_type": "unrelated_sample",
+          "sample_id": "MAT-R",
+          "description": "Different powder.",
+          "links": []
+        },
+        "tga_sample": {
+          "record_type": "characterization_catalogue",
+          "sample_id": "MAT-Q",
+          "material_description": "zinc-containing coordination-derived powder",
+          "measurements": [
+            {
+              "measurement_type": "thermogravimetric_analysis",
+              "record_id": "tga_draft"
+            },
+            {
+              "measurement_type": "differential_scanning_calorimetry",
+              "record_id": "tga_dsc"
+            }
+          ],
+          "links": [
+            {
+              "record_id": "tga_draft",
+              "purpose": "thermogravimetric mass report"
+            },
+            {
+              "record_id": "tga_dsc",
+              "purpose": "DSC heat-flow report"
+            }
+          ]
+        },
+        "tga_dsc": {
+          "record_type": "differential_scanning_calorimetry",
+          "sample_id": "MAT-Q",
+          "event_temperature_C": 184.0,
+          "event_description": "endothermic event",
+          "description": "Heat-flow observation; it supplies no residual-mass value.",
+          "links": []
+        },
+        "tga_draft": {
+          "record_type": "thermogravimetric_analysis",
+          "sample_id": "MAT-Q",
+          "version": 1,
+          "status": "superseded",
+          "initial_mass_mg": 10.0,
+          "dry_mass_at_150C_mg": 7.5,
+          "residue_mass_mg": 2.4,
+          "endpoint_C": 650.0,
+          "superseded_by": "tga_final",
+          "description": "Preliminary residue value; the accepted blank-corrected result is in v2.",
+          "links": [
+            {
+              "record_id": "tga_final",
+              "purpose": "accepted blank-corrected TGA report"
+            }
+          ]
+        },
+        "tga_final": {
+          "record_type": "thermogravimetric_analysis",
+          "sample_id": "MAT-Q",
+          "version": 2,
+          "status": "accepted",
+          "initial_mass_mg": 10.0,
+          "dry_mass_at_150C_mg": 7.5,
+          "loss_below_150C_mg": 2.5,
+          "residue_mass": 2250.0,
+          "residue_mass_unit": "ug",
+          "endpoint_C": 650.0,
+          "atmosphere": "air",
+          "residue_assignment": "ZnO",
+          "assignment_basis": "ZnO assignment is explicitly stipulated in this constructed teaching record, representing a separate phase check.",
+          "description": "Accepted blank-corrected final residue = 2250 ug. Use the dry mass at 150 deg C as the denominator of the dry-basis residue fraction; the initial mass includes the low-temperature loss. No whole-sample purity or detailed lattice structure is established.",
+          "links": []
+        }
+      },
+      "core_fields": [
+        "sample_id",
+        "dry_mass_mg",
+        "residue_mass_ug",
+        "endpoint_C",
+        "atmosphere",
+        "residue_assignment"
+      ],
+      "core": {
+        "sample_id": "MAT-Q",
+        "dry_mass_mg": 7.5,
+        "residue_mass_ug": 2250.0,
+        "endpoint_C": 650.0,
+        "atmosphere": "air",
+        "residue_assignment": "ZnO"
+      },
+      "support": {
+        "initial_mass_mg": 10.0,
+        "loss_below_150C_mg": 2.5,
+        "residue_mass_mg": 2.25,
+        "dry_basis_residue_percent": 30.0
+      },
+      "types": {
+        "sample_id": "string",
+        "dry_mass_mg": "number",
+        "residue_mass_ug": "number",
+        "endpoint_C": "number",
+        "atmosphere": "string",
+        "residue_assignment": "string",
+        "initial_mass_mg": "number",
+        "loss_below_150C_mg": "number",
+        "residue_mass_mg": "number",
+        "dry_basis_residue_percent": "number"
+      },
+      "tolerances": {
+        "dry_mass_mg": 0.005,
+        "residue_mass_ug": 0.5,
+        "endpoint_C": 0.5,
+        "initial_mass_mg": 0.005,
+        "loss_below_150C_mg": 0.005,
+        "residue_mass_mg": 0.0005,
+        "dry_basis_residue_percent": 0.05
+      },
+      "objective": "Extract the accepted thermogravimetric result for MAT-Q: sample identifier, dry mass in mg, final residue mass in ug, endpoint temperature, atmosphere, and recorded residue assignment.",
+      "excerpt": "Constructed materials-characterization teaching records: MAT-Q is a zinc-containing coordination-derived powder with separate TGA and DSC reports. TGA draft v1 gives initial mass 10.00 mg, dry mass at 150 deg C 7.50 mg and provisional residue 2.40 mg at 650 deg C; v1 is explicitly superseded. Accepted blank-corrected TGA v2 gives initial mass 10.00 mg, low-temperature loss 2.50 mg below 150 deg C, dry mass 7.50 mg, and final residue 2250 ug at 650 deg C in air. The accepted record stipulates the residue assignment ZnO, representing a separate phase check. The dry-basis residue percentage uses the dry mass at 150 deg C as denominator. The DSC report gives an endothermic event at 184 deg C. These are authored teaching data.",
+      "support_instruction": "Also extract initial_mass_mg and loss_below_150C_mg, convert the accepted residue to residue_mass_mg, and calculate dry_basis_residue_percent using the dry mass. Report no whole-sample purity or detailed lattice-structure claim.",
+      "semantic_restrictions": "No whole-sample purity or detailed lattice-structure claim.",
+      "routing": "Select thermogravimetric_analysis in the catalogue, follow superseded_by until the accepted blank-corrected record is read, and use its residue_mass_unit and stated dry-mass denominator. DSC heat flow supplies a different physical measurement."
+    },
+    {
+      "family_id": "workflow_qa_buffer_control",
+      "kind": "analytical_control",
+      "control_type": "buffer",
+      "budget": 6,
+      "category": "Chemical Question Answering",
+      "domain_facets": [
+        "acid_base_chemistry",
+        "analytical_chemistry"
+      ],
+      "initial_HA_mmol": 2.2,
+      "initial_A_mmol": 0.8,
+      "initial_volume_mL": 50.0,
+      "pKa": 5.0,
+      "target_ratio_A_HA": 2.0,
+      "target_pH": 5.301029995663981,
+      "pH_tolerance": 0.0002,
+      "naoh_mmol_per_mL": 0.1,
+      "maximum_dose_mL": 4.0,
+      "true_required_naoh_mmol": 1.2,
+      "true_required_naoh_volume_mL": 12.0,
+      "numerical_noise": 0,
+      "observation_decimal_places": 9
+    },
+    {
+      "family_id": "workflow_qa_beer_lambert",
+      "kind": "analytical_control",
+      "control_type": "beer_lambert",
+      "budget": 6,
+      "category": "Chemical Question Answering",
+      "domain_facets": [
+        "analytical_chemistry",
+        "absorption_spectroscopy"
+      ],
+      "numerical_noise": 0,
+      "observation_decimal_places": 9,
+      "epsilon_L_mol_cm": 12500.0,
+      "path_length_cm": 1.0,
+      "wavelength_nm": 510.0,
+      "true_stock_concentration_mol_L": 0.00024,
+      "linear_absorbance_range": [
+        0.1,
+        1.0
+      ],
+      "allowed_dilution_factors": [
+        1,
+        2,
+        4,
+        5,
+        10,
+        20,
+        40
+      ],
+      "aliquot_mL": 1.0,
+      "core_tolerance_mol_L": 1e-06
+    }
+  ]
+}
